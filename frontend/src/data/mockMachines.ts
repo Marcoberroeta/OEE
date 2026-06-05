@@ -1,4 +1,6 @@
-export const mockMachines = [
+import type { Machine } from '../types';
+
+export const mockMachines: Machine[] = [
   {
     id: 1,
     name: 'P-1',

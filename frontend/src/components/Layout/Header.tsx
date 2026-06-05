@@ -6,13 +6,6 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
-  const currentDate = new Date().toLocaleDateString('es-MX', {
-    weekday: 'long',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  });
-
   return (
     <header className="h-16 bg-white border-b border-gray-100 px-6 flex items-center justify-between">
       <div className="flex items-center gap-4">

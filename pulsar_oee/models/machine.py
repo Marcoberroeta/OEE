@@ -110,7 +110,7 @@ class Machine(models.Model):
         self.env['pulsar.machine_stop'].create({
             'machine_id': self.id,
             'start_time': datetime.now(),
-            'reason': reason,
+            'specific_cause': reason,
         })
     
     def resume_production(self):

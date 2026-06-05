@@ -1,5 +1,4 @@
 import React from 'react';
-import { Cube } from 'lucide-react';
 
 interface StatusBarProps {
   totalMachines: number;

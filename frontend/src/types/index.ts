@@ -6,9 +6,9 @@ export interface Machine {
   shift: 'morning' | 'afternoon' | 'night';
   availability: number;
   current_speed: number;
-  oee: number;
+  oee: number | null;
   total_products: number;
-  performance: number;
+  performance: number | null;
   operator: string | null;
   sku: string | null;
   operation: string;

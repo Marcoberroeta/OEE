@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { AlertCircle, Package, Edit2, Settings, User } from 'lucide-react';
 import { Machine } from '../../types';
 import TimelineBar from './TimelineBar';

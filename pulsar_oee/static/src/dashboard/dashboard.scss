@@ -1,0 +1,9 @@
+.o_oee_dashboard {
+    .o_oee_card, .o_oee_machine_card {
+        border: 1px solid #dee2e6; border-radius: .5rem; padding: 1rem; min-width: 140px;
+        display: flex; flex-direction: column; background: #fff;
+    }
+    .o_oee_card .o_label { font-size: .8rem; color: #6c757d; }
+    .o_oee_card .o_value { font-size: 1.5rem; font-weight: 600; }
+    .o_oee_machine_card .o_name { font-weight: 600; }
+}

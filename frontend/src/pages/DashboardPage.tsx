@@ -1,20 +1,9 @@
 import React, { useState } from 'react';
 import MachineStatusRow from '../components/Dashboard/MachineStatusRow';
 import MetricPanel from '../components/Dashboard/MetricPanel';
-import SimpleChart from '../components/Dashboard/SimpleChart';
-import { Calendar } from 'lucide-react';
 
 const DashboardPage: React.FC = () => {
   const [timePeriod, setTimePeriod] = useState('hoy');
-
-  const availabilityData = [
-    { label: 'I-1', value: 40, color: 'bg-green-500' },
-    { label: 'P-1', value: 37, color: 'bg-green-500' },
-    { label: 'P-2', value: 28, color: 'bg-yellow-500' },
-    { label: 'S-1', value: 0, color: 'bg-red-500' },
-    { label: 'I-2', value: 0, color: 'bg-red-500' },
-    { label: 'S-2', value: 22, color: 'bg-yellow-500' },
-  ];
 
   const causeData = [
     { label: 'Operación', value: 4, hours: '4h 39m', trend: 45, color: 'bg-blue-500' },

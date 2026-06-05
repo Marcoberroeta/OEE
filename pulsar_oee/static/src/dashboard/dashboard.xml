@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pulsar_oee.OeeDashboard">
+        <div class="o_oee_dashboard p-3">
+            <div class="o_oee_summary d-flex gap-3 mb-3">
+                <div class="o_oee_card"><span class="o_label">Máquinas</span><span class="o_value" t-esc="state.summary.total"/></div>
+                <div class="o_oee_card"><span class="o_label">Produciendo</span><span class="o_value" t-esc="state.summary.producing"/></div>
+                <div class="o_oee_card"><span class="o_label">Detenidas</span><span class="o_value" t-esc="state.summary.stopped"/></div>
+                <div class="o_oee_card"><span class="o_label">OEE prom.</span><span class="o_value"><t t-esc="Math.round(state.summary.avgOee)"/>%</span></div>
+                <button class="btn btn-secondary ms-auto" t-on-click="() => this.load()">Actualizar</button>
+            </div>
+            <div class="o_oee_machines d-flex flex-wrap gap-3">
+                <t t-foreach="state.machines" t-as="m" t-key="m.id">
+                    <div class="o_oee_machine_card">
+                        <div class="o_name" t-esc="m.name"/>
+                        <div class="o_status" t-esc="m.status"/>
+                        <div class="o_metric">OEE: <t t-esc="Math.round(m.oee_percentage || 0)"/>%</div>
+                        <div class="o_metric">Disp.: <t t-esc="Math.round(m.availability || 0)"/>%</div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

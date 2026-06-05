@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Upload, Settings } from 'lucide-react';
+import { Download } from 'lucide-react';
 
 const DatabasesPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState('stops');

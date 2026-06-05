@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { TrendingUp, TrendingDown, AlertCircle } from 'lucide-react';
+import React from 'react';
+import { TrendingUp, TrendingDown } from 'lucide-react';
 
 interface MetricPanelProps {
   title: string;
@@ -23,7 +23,7 @@ const MetricPanel: React.FC<MetricPanelProps> = ({
       <h3 className="text-lg font-semibold text-gray-800 mb-4">{title}</h3>
       
       <div className="flex items-baseline gap-2 mb-4">
-        <span className="text-5xl font-bold text-gray-900">{mainValue}%</span>
+        <span className="text-5xl font-bold text-gray-900">{mainValue}{unit}</span>
         <div className={`flex items-center gap-1 ${
           isPositive ? 'text-green-600' : 'text-red-600'
         }`}>

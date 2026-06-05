@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import http
 from odoo.http import request, Response
-import json
 from datetime import datetime
 
 
@@ -63,21 +62,23 @@ class PulsarAPIController(http.Controller):
         }
 
     @http.route('/api/machines/<int:machine_id>/status', auth='user', type='json', methods=['POST'])
-    def update_machine_status(self, machine_id, **kwargs):
+    def update_machine_status(self, machine_id, status=None, reason=None, **kwargs):
         """Update machine status"""
+        if not request.env.user.has_group('pulsar_oee.group_pulsar_manager'):
+            return {'success': False, 'error': 'Forbidden'}
+
         machine = request.env['pulsar.machine'].browse(machine_id)
         if not machine.exists():
             return {'success': False, 'error': 'Machine not found'}, 404
-        
-        data = json.loads(request.httprequest.data)
-        status = data.get('status')
-        
+
+        if status not in {'producing', 'stopped'}:
+            return {'success': False, 'error': 'Invalid status'}
+
         if status == 'producing':
             machine.start_production()
         elif status == 'stopped':
-            reason = data.get('reason', '')
-            machine.stop_production(reason)
-        
+            machine.stop_production(reason or '')
+
         return {'success': True, 'message': f'Machine {machine.name} status updated to {status}'}
 
     @http.route('/api/machines/<int:machine_id>/metrics', auth='user', type='json', methods=['GET'])

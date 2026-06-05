@@ -29,7 +29,6 @@ const NotificationsPage: React.FC = () => {
     },
   ];
 
-  const criticalCount = alerts.filter((a) => a.type === 'critical').length;
   const warningCount = alerts.filter((a) => a.type === 'warning').length;
 
   return (

@@ -25,6 +25,7 @@ Complete manufacturing monitoring solution with:
         'hr',
     ],
     'data': [
+        'security/security_groups.xml',
         'security/ir.model.access.csv',
         'security/security_rules.xml',
         'views/menus.xml',
@@ -37,6 +38,13 @@ Complete manufacturing monitoring solution with:
     'demo': [
         'data/demo_data.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'pulsar_oee/static/src/dashboard/dashboard.js',
+            'pulsar_oee/static/src/dashboard/dashboard.scss',
+            'pulsar_oee/static/src/dashboard/dashboard.xml',
+        ],
+    },
     'installable': True,
     'application': True,
     'auto_install': False,
